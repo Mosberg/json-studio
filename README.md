@@ -1,6 +1,6 @@
 # JSON Studio
 
-JSON Studio is a privacy-first JSON workbench for Visual Studio Code. The first release focuses on everyday JSON editing and a lightweight structural Explorer. All transformations run locally in a Node worker thread; the extension does not send document contents over the network.
+JSON Studio is a privacy-first JSON workbench for Visual Studio Code. The first release focuses on everyday JSON editing and a lightweight structural Explorer. All transformations run locally in a Node worker thread; the extension does not send document contents over the network. The source repository is [Mosberg/json-studio](https://github.com/Mosberg/json-studio).
 
 ![Illustrative JSON Studio interface preview](./media/preview.png)
 

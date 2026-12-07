@@ -54,65 +54,11 @@
 
 <!-- AUTO-PROGRESS:START -->
 **Roadmap progress:** [#########-] 92% (11/12 complete).
-**Updated:** 2026-12-07 16:12 UTC
+**Updated:** 2026-12-07 16:17 UTC
 **Workspace changes since the latest commit:**
-  - `.github/workflows/ci.yml`
-  - `.github/workflows/release.yml`
-  - `.vscode/launch.json`
-  - `.vscodeignore`
-  - `MAYBE.md`
   - `README.md`
-  - `esbuild.js`
-  - `media/brand-mark.svg`
-  - `media/favicon-16.png`
-  - `media/favicon-32.png`
-  - `media/favicon-48.png`
-  - `media/favicon.ico`
-  - `media/favicon.png`
-  - `media/favicon.svg`
-  - `media/icon-256.png`
-  - `media/icon.png`
-  - `media/logo-dark.svg`
-  - `media/logo-light.svg`
-  - `media/preview.png`
-  - `media/preview.svg`
-  - `package-lock.json`
   - `package.json`
-  - `scripts/generate-fixtures.js`
-  - `scripts/generate-media.js`
-  - `scripts/validate-release-tag.js`
-  - `src/extension.ts`
-  - `src/jsonl-index.ts`
-  - `src/jsonl.ts`
-  - `src/size-limit.ts`
-  - `src/worker.ts`
-  - `test-fixtures/README.md`
-  - `test-fixtures/json/big.json`
-  - `test-fixtures/json/large.json`
-  - `test-fixtures/json/medium.json`
-  - `test-fixtures/json/small.json`
-  - `test-fixtures/jsonc/big.jsonc`
-  - `test-fixtures/jsonc/large.jsonc`
-  - `test-fixtures/jsonc/medium.jsonc`
-  - `test-fixtures/jsonc/small.jsonc`
-  - `test-fixtures/jsonl/big.jsonl`
-  - `test-fixtures/jsonl/large.jsonl`
-  - `test-fixtures/jsonl/medium.jsonl`
-  - `test-fixtures/jsonl/small.jsonl`
-  - `test-fixtures/ndjson/big.ndjson`
-  - `test-fixtures/ndjson/large.ndjson`
-  - `test-fixtures/ndjson/medium.ndjson`
-  - `test-fixtures/ndjson/small.ndjson`
-  - `tests/extension/index.js`
-  - `tests/fixtures.test.js`
-  - `tests/jsonl-index.test.js`
-  - `tests/jsonl.test.js`
   - `tests/manifest.test.js`
-  - `tests/media.test.js`
-  - `tests/release-tag.test.js`
-  - `tests/run-extension-tests.js`
-  - `tests/size-limit.test.js`
-  - `tests/worker.test.js`
 
 This section refreshes during `npm run watch` and before `npm run compile`.
 <!-- AUTO-PROGRESS:END -->

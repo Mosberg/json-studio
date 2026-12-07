@@ -20,7 +20,7 @@ test("declares the canonical GitHub repository and an included MIT license", asy
   const license = await readFile(path.join(root, "LICENSE"), "utf8");
 
   assert.equal(manifest.repository.type, "git");
-  assert.equal(manifest.repository.url, "https://github.com/AwesomeCatalogue/json-studio.git");
+  assert.equal(manifest.repository.url, "https://github.com/Mosberg/json-studio.git");
   assert.equal(manifest.license, "MIT");
   assert.match(license, /^MIT License/);
 });
