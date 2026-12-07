@@ -1,0 +1,96 @@
+{
+  "name": "json-studio",
+  "displayName": "JSON Studio",
+  "description": "A privacy-first JSON workbench for Visual Studio Code.",
+  "version": "0.1.0",
+  "publisher": "Mosberg",
+  "author": {
+    "name": "Mosberg",
+    "url": "https://www.github.com/Mosberg"
+  },
+  "repository": {
+    "type": "Github",
+    "directory": "json-studio",
+    "url": "https://www.github.com/Mosberg/json-studio"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:json",
+    "onLanguage:jsonc"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsonStudio.formatDocument",
+        "title": "JSON Studio: Format Document"
+      },
+      {
+        "command": "jsonStudio.repairDocument",
+        "title": "JSON Studio: Repair JSON"
+      },
+      {
+        "command": "jsonStudio.sortKeys",
+        "title": "JSON Studio: Sort Object Keys"
+      },
+      {
+        "command": "jsonStudio.copyPath",
+        "title": "JSON Studio: Copy JSON Path"
+      },
+      {
+        "command": "jsonStudio.escape",
+        "title": "JSON Studio: Escape JSON String"
+      },
+      {
+        "command": "jsonStudio.unescape",
+        "title": "JSON Studio: Unescape JSON String"
+      },
+      {
+        "command": "jsonStudio.openExplorer",
+        "title": "JSON Studio: Open JSON Explorer"
+      }
+    ],
+    "configuration": {
+      "title": "JSON Studio",
+      "properties": {
+        "jsonStudio.editableMaxMB": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum document size in MiB for JSON Studio transformations."
+        },
+        "jsonStudio.explorerMaxNodes": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 100,
+          "maximum": 20000,
+          "description": "Maximum number of nodes shown in the JSON Explorer."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check-types": "tsc --noEmit",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "jsonrepair": "^3.13.1"
+  }
+}
