@@ -3,7 +3,7 @@
 ## Not implemented yet
 
 - The unified JSON Studio Workbench is a bounded first version: its tree, parent-child graph, focused node graph, command controls, and editable User/Workspace settings are implemented. Graphs are navigation-only, limited to 260 nodes and 14 levels; the focused graph shows at most 32 direct children. Pan/zoom, saved layouts, graph export, advanced graph search, array grids, query, conversion, diff, and code generation remain candidates in [POSSIBLE.md](./POSSIBLE.md), not current features.
-- Workbench Extension Host verification is pending: the tests are implemented, but local runs on VS Code 1.149.0 and 1.90.0 activate the extension and then stall without returning a result. The host output includes Copilot session/Chat registry warnings; this does not establish that the warnings cause the stall. Unit, manifest, client-script, type, and VSIX checks pass. Rerun the host suite in a clean test environment before marking the Workbench milestone complete.
+- Workbench Extension Host verification is pending: the tests are implemented, but local runs on VS Code 1.149.0 and 1.90.0 activate the extension and then stall without returning a result. CI on Windows confirmed all 63 unit tests pass, including the fixture-size assertions, but the current-host and 1.90.0/1.120.0 Extension Host launches stalled and were canceled. The host output includes Copilot session/Chat registry warnings; this does not establish that the warnings cause the stall. Type checks, dependency audit, and local VSIX packaging pass. Rerun the host suite in a clean test environment before marking the Workbench milestone complete.
 - The Workbench must be opened from an active JSON/JSONC document. It exposes the existing commands and settings rather than every VS Code command or every future JSON Studio feature. The webview rejects command IDs outside its allowlist and reports invalid settings; broader customization and command discovery are not implemented.
 - The JSON/JSONC command audit is complete: Format, cursor paths, and Explorer accept JSONC; Repair explicitly rejects JSONC comments to prevent data loss; Sort is strict-JSON-only; Escape/Unescape are syntax-agnostic text operations. Extension Host tests cover JSONC comments/trailing commas, strict and rejected operations, JSON/JSONC Escape/Unescape, cursor paths, invalid-document preservation, size-limit warnings, and stale Explorer selections. `jsonStudio.editableMaxMB` limits JSON Studio transformations and Explorer only; native editor and language-service behavior follows VS Code's own limits.
 - Large ordinary JSON still has no streaming custom editor; transformations and Explorer remain bounded by the configured size limit. A possible streaming editor is listed in [MAYBE.md](./MAYBE.md), not part of the current committed priorities.
@@ -18,10 +18,9 @@ These are roadmap gaps, not claims that the initial release already supports tho
 
 <!-- AUTO-PROGRESS:START -->
 **Roadmap progress:** [#########-] 86% (12/14 complete; 1 in progress).
-**Updated:** 2026-12-07 17:15 UTC
+**Updated:** 2026-12-07 17:27 UTC
 **Workspace changes since the latest commit:**
-  - `.gitattributes`
-  - `test-fixtures/README.md`
+  - No source changes detected since the latest commit.
 
 This section refreshes during `npm run watch` and before `npm run compile`.
 <!-- AUTO-PROGRESS:END -->

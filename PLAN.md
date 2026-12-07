@@ -17,10 +17,9 @@ The repository also includes reproducible synthetic fixtures for JSON, JSONC, JS
 
 <!-- AUTO-PROGRESS:START -->
 **Roadmap progress:** [#########-] 86% (12/14 complete; 1 in progress).
-**Updated:** 2026-12-07 17:15 UTC
+**Updated:** 2026-12-07 17:27 UTC
 **Workspace changes since the latest commit:**
-  - `.gitattributes`
-  - `test-fixtures/README.md`
+  - No source changes detected since the latest commit.
 
 This section refreshes during `npm run watch` and before `npm run compile`.
 <!-- AUTO-PROGRESS:END -->

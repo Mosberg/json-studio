@@ -58,7 +58,7 @@
 - [x] Add collapsible Tree, bounded parent-child Graph, and selected-node Graph views with source selection and guarded JSON Pointer/value copy.
 - [x] Expose existing JSON commands and a JSONL/NDJSON file picker through a fixed action allowlist.
 - [x] Add User/Workspace settings controls with range validation and explicit error reporting.
-- [ ] Verify Workbench command activation, view markup, settings delivery/rejection, action allowlisting, and stale node behavior in the Extension Host. Tests are implemented, but local host runs currently stall after activating the extension without returning a test result.
+- [ ] Verify Workbench command activation, view markup, settings delivery/rejection, action allowlisting, and stale node behavior in the Extension Host. Tests are implemented, but local and CI host runs currently stall during startup without returning a test result; the CI unit suite passes 63/63, including Windows fixture-size checks.
 - [ ] Consider graph zoom/pan, saved layouts, and richer graph search only after user testing and separate performance/accessibility limits.
 - [ ] Evaluate array data grids, query, conversion, diff, and code generation as separate candidates; do not treat them as Workbench gaps that must all ship.
 
@@ -66,10 +66,9 @@ The complete research inventory and 48 GitHub references are in [POSSIBLE.md](./
 
 <!-- AUTO-PROGRESS:START -->
 **Roadmap progress:** [#########-] 86% (12/14 complete; 1 in progress).
-**Updated:** 2026-12-07 17:15 UTC
+**Updated:** 2026-12-07 17:27 UTC
 **Workspace changes since the latest commit:**
-  - `.gitattributes`
-  - `test-fixtures/README.md`
+  - No source changes detected since the latest commit.
 
 This section refreshes during `npm run watch` and before `npm run compile`.
 <!-- AUTO-PROGRESS:END -->
