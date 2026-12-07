@@ -98,15 +98,15 @@ test("reuses a matching on-disk index", async (t) => {
 
 test("writes atomic source-path metadata safely across concurrent index opens", async (t) => {
   const { filePath, storagePath } = await createFiles(t, "1\n");
-  const [first, second] = await Promise.all([
-    openOrBuildJsonlIndex(filePath, storagePath),
-    openOrBuildJsonlIndex(filePath, storagePath)
-  ]);
+  const indexes = await Promise.all(
+    Array.from({ length: 8 }, () => openOrBuildJsonlIndex(filePath, storagePath))
+  );
+  const [first] = indexes;
   const fileHash = createHash("sha256").update(filePath).digest("hex");
   const metadataPath = path.join(storagePath, `${fileHash}.source.json`);
   const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
 
-  assert.equal(first.indexPath, second.indexPath);
+  assert.ok(indexes.every((index) => index.indexPath === first.indexPath));
   assert.deepEqual(metadata, { version: 1, filePath });
   assert.deepEqual(
     (await readdir(storagePath)).sort(),

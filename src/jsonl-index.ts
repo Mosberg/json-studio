@@ -233,7 +233,7 @@ async function buildOrReadIndex(
     try {
       await rename(tempPath, indexPath);
     } catch (error) {
-      if (!isFileExists(error)) {
+      if (!isFileExists(error) && !isFileBusy(error)) {
         throw error;
       }
       const concurrentIndex = await readCachedIndex(

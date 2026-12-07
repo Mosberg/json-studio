@@ -66,18 +66,10 @@ The complete research inventory and 48 GitHub references are in [POSSIBLE.md](./
 
 <!-- AUTO-PROGRESS:START -->
 **Roadmap progress:** [#########-] 86% (12/14 complete; 1 in progress).
-**Updated:** 2026-12-07 17:01 UTC
+**Updated:** 2026-12-07 17:10 UTC
 **Workspace changes since the latest commit:**
-  - `.vscodeignore`
-  - `MAYBE.md`
-  - `POSSIBLE.md`
-  - `README.md`
-  - `package.json`
-  - `src/extension.ts`
-  - `src/workbench-html.ts`
-  - `tests/extension/index.js`
-  - `tests/manifest.test.js`
-  - `tests/workbench-html.test.js`
+  - `src/jsonl-index.ts`
+  - `tests/jsonl-index.test.js`
 
 This section refreshes during `npm run watch` and before `npm run compile`.
 <!-- AUTO-PROGRESS:END -->
