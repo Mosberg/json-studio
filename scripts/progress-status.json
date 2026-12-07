@@ -45,7 +45,15 @@
       "status": "complete"
     },
     {
-      "title": "Optional productivity workbench",
+      "title": "Unified JSON Workbench with tree, graph, node graph, command controls, and settings",
+      "status": "in-progress"
+    },
+    {
+      "title": "Feature inventory and review of referenced JSON extension repositories",
+      "status": "complete"
+    },
+    {
+      "title": "Advanced query, conversion, diff, and code generation modules",
       "status": "planned"
     }
   ]

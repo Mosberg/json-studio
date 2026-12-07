@@ -5,6 +5,7 @@ import * as path from "node:path";
 import { getLocation } from "jsonc-parser";
 import type { ExplorerNode, WorkerRequest, WorkerResponse } from "./protocol";
 import { exceedsDocumentSizeLimit } from "./size-limit";
+import { workbenchHtml } from "./workbench-html";
 import {
   JSONL_DISPLAY_FIELD_LIMIT,
   getJsonlColumnSampleIndices,
@@ -48,10 +49,11 @@ export function activate(context: vscode.ExtensionContext): void {
       transformDocument("repair")
     ),
     vscode.commands.registerCommand("jsonStudio.sortKeys", () => transformDocument("sort")),
-    vscode.commands.registerCommand("jsonStudio.copyPath", copyPath),
+    vscode.commands.registerCommand("jsonStudio.copyPath", () => copyPath()),
     vscode.commands.registerCommand("jsonStudio.escape", () => transformSelection("escape")),
     vscode.commands.registerCommand("jsonStudio.unescape", () => transformSelection("unescape")),
-    vscode.commands.registerCommand("jsonStudio.openExplorer", openExplorer),
+    vscode.commands.registerCommand("jsonStudio.openExplorer", () => openExplorer("tree")),
+    vscode.commands.registerCommand("jsonStudio.openWorkbench", () => openExplorer("tools")),
     vscode.commands.registerCommand("jsonStudio.previewJsonl", previewJsonl)
   );
 
@@ -60,8 +62,11 @@ export function activate(context: vscode.ExtensionContext): void {
 
 export function deactivate(): void {}
 
-async function transformDocument(task: "format" | "repair" | "sort"): Promise<void> {
-  const editor = vscode.window.activeTextEditor;
+async function transformDocument(
+  task: "format" | "repair" | "sort",
+  targetEditor?: vscode.TextEditor
+): Promise<void> {
+  const editor = targetEditor ?? vscode.window.activeTextEditor;
   if (!editor || !isJsonDocument(editor.document)) {
     await vscode.window.showWarningMessage("Open a JSON or JSONC document first.");
     return;
@@ -93,8 +98,11 @@ async function transformDocument(task: "format" | "repair" | "sort"): Promise<vo
   }
 }
 
-async function transformSelection(task: "escape" | "unescape"): Promise<void> {
-  const editor = vscode.window.activeTextEditor;
+async function transformSelection(
+  task: "escape" | "unescape",
+  targetEditor?: vscode.TextEditor
+): Promise<void> {
+  const editor = targetEditor ?? vscode.window.activeTextEditor;
   if (!editor || !isJsonDocument(editor.document)) {
     await vscode.window.showWarningMessage("Open a JSON or JSONC document first.");
     return;
@@ -133,8 +141,8 @@ function parseEscapedString(source: string): string {
   return parsed;
 }
 
-async function copyPath(): Promise<void> {
-  const editor = vscode.window.activeTextEditor;
+async function copyPath(targetEditor?: vscode.TextEditor): Promise<void> {
+  const editor = targetEditor ?? vscode.window.activeTextEditor;
   if (!editor || !isJsonDocument(editor.document)) {
     await vscode.window.showWarningMessage("Place the cursor in a JSON or JSONC document.");
     return;
@@ -183,7 +191,7 @@ function updatePathStatus(status: vscode.StatusBarItem): void {
   status.show();
 }
 
-async function openExplorer(): Promise<void> {
+async function openExplorer(initialTab: "tree" | "tools"): Promise<void> {
   const editor = vscode.window.activeTextEditor;
   if (!editor || !isJsonDocument(editor.document)) {
     await vscode.window.showWarningMessage("Open a JSON or JSONC document first.");
@@ -215,28 +223,146 @@ async function openExplorer(): Promise<void> {
     }
 
     const panel = vscode.window.createWebviewPanel(
-      "jsonStudio.explorer",
-      "JSON Explorer",
+      "jsonStudio.workbench",
+      "JSON Studio Workbench",
       vscode.ViewColumn.Beside,
       { enableScripts: true, retainContextWhenHidden: false }
     );
     panel.iconPath = extensionMediaUri("icon.png");
-    panel.webview.html = explorerHtml(
+    panel.webview.html = workbenchHtml(
       panel.webview.asWebviewUri(extensionMediaUri("brand-mark.svg")).toString(),
-      panel.webview.cspSource
+      panel.webview.cspSource,
+      initialTab,
+      createNonce()
     );
+    const documentChanges = vscode.workspace.onDidChangeTextDocument((event) => {
+      if (event.document.uri.toString() === editor.document.uri.toString()) {
+        void panel.webview.postMessage({ type: "stale" });
+      }
+    });
+    panel.onDidDispose(() => documentChanges.dispose());
     panel.webview.onDidReceiveMessage(async (message: {
       type?: string;
       offset?: number;
       length?: number;
       nodeId?: number;
+      action?: string;
+      editableMaxMB?: number;
+      explorerMaxNodes?: number;
+      target?: string;
     }) => {
       if (message.type === "ready") {
-        void panel.webview.postMessage({
+        const configuration = vscode.workspace.getConfiguration("jsonStudio");
+        await panel.webview.postMessage({
           type: "data",
           nodes: result.nodes,
-          truncated: result.truncated
+          truncated: result.truncated,
+          settings: {
+            editableMaxMB: configuration.get<number>("editableMaxMB", 10),
+            explorerMaxNodes: configuration.get<number>("explorerMaxNodes", 5000)
+          }
         });
+        return;
+      }
+      if (message.type === "runCommand") {
+        const actionByName: Record<string, () => Promise<void>> = {
+          format: () => transformDocument("format", editor),
+          repair: () => transformDocument("repair", editor),
+          sort: () => transformDocument("sort", editor),
+          copyPath: () => copyPath(editor),
+          escape: () => transformSelection("escape", editor),
+          unescape: () => transformSelection("unescape", editor)
+        };
+        const action = typeof message.action === "string" &&
+          Object.prototype.hasOwnProperty.call(actionByName, message.action)
+          ? actionByName[message.action]
+          : undefined;
+        if (!action) {
+          await panel.webview.postMessage({
+            type: "actionError",
+            message: "Unsupported Workbench action."
+          });
+          return;
+        }
+        try {
+          await action();
+          await panel.webview.postMessage({
+            type: "actionComplete",
+            message: "Command finished. Check the editor for any warnings or results."
+          });
+        } catch (error) {
+          await panel.webview.postMessage({
+            type: "actionError",
+            message: error instanceof Error ? error.message : String(error)
+          });
+        }
+        return;
+      }
+      if (message.type === "chooseJsonl") {
+        try {
+          const files = await vscode.window.showOpenDialog({
+            canSelectFiles: true,
+            canSelectFolders: false,
+            canSelectMany: false,
+            openLabel: "Preview JSONL / NDJSON",
+            filters: { "JSON Lines": ["jsonl", "ndjson"] }
+          });
+          if (files?.[0]) {
+            await previewJsonl(files[0]);
+          }
+        } catch (error) {
+          await panel.webview.postMessage({
+            type: "actionError",
+            message: error instanceof Error ? error.message : String(error)
+          });
+        }
+        return;
+      }
+      if (message.type === "saveSettings") {
+        const editableMaxMB = message.editableMaxMB;
+        const explorerMaxNodes = message.explorerMaxNodes;
+        const target = message.target;
+        if (
+          !Number.isInteger(editableMaxMB) ||
+          editableMaxMB === undefined ||
+          editableMaxMB < 1 ||
+          editableMaxMB > 100 ||
+          !Number.isInteger(explorerMaxNodes) ||
+          explorerMaxNodes === undefined ||
+          explorerMaxNodes < 100 ||
+          explorerMaxNodes > 20000 ||
+          (target !== "user" && target !== "workspace")
+        ) {
+          await panel.webview.postMessage({
+            type: "settingsError",
+            message: "Enter a size from 1-100 MiB, a node limit from 100-20,000, and a valid target."
+          });
+          return;
+        }
+        if (target === "workspace" && !vscode.workspace.workspaceFolders?.length) {
+          await panel.webview.postMessage({
+            type: "settingsError",
+            message: "Open a workspace folder before saving workspace settings."
+          });
+          return;
+        }
+        const configuration = vscode.workspace.getConfiguration("jsonStudio");
+        const configurationTarget = target === "workspace"
+          ? vscode.ConfigurationTarget.Workspace
+          : vscode.ConfigurationTarget.Global;
+        try {
+          await configuration.update("editableMaxMB", editableMaxMB, configurationTarget);
+          await configuration.update("explorerMaxNodes", explorerMaxNodes, configurationTarget);
+          await panel.webview.postMessage({
+            type: "settingsSaved",
+            message: "Settings saved. Reopen the Workbench to apply new size and node limits."
+          });
+        } catch (error) {
+          await panel.webview.postMessage({
+            type: "settingsError",
+            message: error instanceof Error ? error.message : String(error)
+          });
+        }
         return;
       }
       if (
@@ -249,7 +375,7 @@ async function openExplorer(): Promise<void> {
         }
         if (editor.document.version !== documentVersion) {
           await vscode.window.showWarningMessage(
-            "The JSON Explorer is out of date. Reopen it to copy node data."
+            "The JSON Studio Workbench is out of date. Reopen it to copy node data."
           );
           return;
         }
@@ -288,7 +414,7 @@ async function openExplorer(): Promise<void> {
       }
       if (target.document.version !== documentVersion) {
         void vscode.window.showWarningMessage(
-          "The JSON Explorer is out of date. Reopen it to select nodes."
+          "The JSON Studio Workbench is out of date. Reopen it to select nodes."
         );
         return;
       }
@@ -874,147 +1000,6 @@ function jsonlPreviewHtml(brandMarkUri: string, cspSource: string): string {
     previous.disabled = false;
     next.disabled = false;
     requestPage(0);
-  </script>
-</body>
-</html>`;
-}
-
-function explorerHtml(brandMarkUri: string, cspSource: string): string {
-  const nonce = createNonce();
-  const csp = `default-src 'none'; img-src ${cspSource}; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';`;
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="${csp}">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JSON Explorer</title>
-  <style>
-    body { color: var(--vscode-foreground); background: var(--vscode-editor-background); font: var(--vscode-font-size) var(--vscode-font-family); padding: 0 12px; }
-    #brand { display: flex; align-items: center; gap: 8px; height: 32px; margin: 4px 0 8px; color: var(--vscode-descriptionForeground); font-size: 12px; font-weight: 600; letter-spacing: 1px; }
-    #brand img { width: 24px; height: 24px; }
-    #toolbar { display: flex; gap: 8px; }
-    input { box-sizing: border-box; flex: 1; min-width: 0; padding: 6px; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border); }
-    #toolbar button { color: var(--vscode-button-foreground); background: var(--vscode-button-background); border: 0; padding: 4px 10px; cursor: pointer; }
-    #toolbar button:disabled { opacity: .5; cursor: default; }
-    #notice { color: var(--vscode-descriptionForeground); margin: 8px 0; }
-    #nodes { overflow: auto; }
-    .node { display: flex; width: 100%; gap: 8px; align-items: baseline; padding: 4px; border: 0; text-align: left; color: inherit; background: transparent; cursor: pointer; font: inherit; }
-    .node:hover { background: var(--vscode-list-hoverBackground); }
-    .node[aria-selected="true"] { outline: 1px solid var(--vscode-focusBorder); background: var(--vscode-list-activeSelectionBackground); }
-    .label { font-weight: 600; overflow-wrap: anywhere; }
-    .summary, .type { color: var(--vscode-descriptionForeground); overflow-wrap: anywhere; }
-    .type { font-size: .9em; }
-  </style>
-</head>
-<body>
-  <div id="brand"><img src="${brandMarkUri}" alt=""><span>JSON STUDIO</span></div>
-  <input id="filter" type="search" placeholder="Filter keys and values" aria-label="Filter JSON nodes">
-  <div id="toolbar">
-    <button id="copy-pointer" type="button" disabled>Copy JSON Pointer</button>
-    <button id="copy-value" type="button" disabled>Copy Value</button>
-  </div>
-  <div id="notice">Loading JSON…</div>
-  <div id="nodes" role="tree" aria-label="JSON nodes"></div>
-  <script nonce="${nonce}">
-    const vscode = acquireVsCodeApi();
-    const list = document.getElementById("nodes");
-    const notice = document.getElementById("notice");
-    const filter = document.getElementById("filter");
-    const copyPointer = document.getElementById("copy-pointer");
-    const copyValue = document.getElementById("copy-value");
-    let rows = [];
-    let truncated = false;
-    let selectedNode;
-    let activeNode;
-    function render() {
-      const query = filter.value.trim().toLowerCase();
-      list.replaceChildren();
-      const matches = rows.filter((node) => !query || (node.label + " " + node.summary + " " + node.pointer).toLowerCase().includes(query));
-      for (let index = 0; index < matches.length; index++) {
-        const node = matches[index];
-        const button = document.createElement("button");
-        button.className = "node";
-        button.setAttribute("role", "treeitem");
-        button.setAttribute("aria-level", String(node.depth + 1));
-        button.setAttribute("aria-selected", String(node.id === selectedNode?.id));
-        button.tabIndex = node.id === activeNode?.id || (!activeNode && index === 0) ? 0 : -1;
-        button.style.paddingLeft = (4 + node.depth * 16) + "px";
-        const label = document.createElement("span");
-        label.className = "label";
-        label.textContent = node.label;
-        const summary = document.createElement("span");
-        summary.className = "summary";
-        summary.textContent = node.summary;
-        const type = document.createElement("span");
-        type.className = "type";
-        type.textContent = node.type;
-        button.append(label, summary, type);
-        button.title = node.pointer || "(root)";
-        button.addEventListener("click", () => {
-          selectedNode = node;
-          activeNode = node;
-          for (const item of list.querySelectorAll(".node")) {
-            const isSelected = item === button;
-            item.setAttribute("aria-selected", String(isSelected));
-            item.tabIndex = isSelected ? 0 : -1;
-          }
-          copyPointer.disabled = false;
-          copyValue.disabled = false;
-          vscode.postMessage({ type: "select", offset: node.offset, length: node.length });
-        });
-        button.addEventListener("keydown", (event) => {
-          const items = Array.from(list.querySelectorAll(".node"));
-          const currentIndex = items.indexOf(button);
-          let nextIndex;
-          if (event.key === "ArrowDown") {
-            nextIndex = Math.min(currentIndex + 1, items.length - 1);
-          } else if (event.key === "ArrowUp") {
-            nextIndex = Math.max(currentIndex - 1, 0);
-          } else if (event.key === "Home") {
-            nextIndex = 0;
-          } else if (event.key === "End") {
-            nextIndex = items.length - 1;
-          }
-          if (nextIndex !== undefined && nextIndex !== currentIndex) {
-            event.preventDefault();
-            const next = items[nextIndex];
-            activeNode = matches[nextIndex];
-            for (const item of items) {
-              item.tabIndex = item === next ? 0 : -1;
-            }
-            next.focus();
-          }
-        });
-        list.append(button);
-      }
-      notice.textContent = matches.length + " nodes" + (truncated ? " (showing the configured limit)" : "");
-    }
-    filter.addEventListener("input", () => {
-      selectedNode = undefined;
-      activeNode = undefined;
-      copyPointer.disabled = true;
-      copyValue.disabled = true;
-      render();
-    });
-    copyPointer.addEventListener("click", () => {
-      if (selectedNode) {
-        vscode.postMessage({ type: "copyPointer", nodeId: selectedNode.id });
-      }
-    });
-    copyValue.addEventListener("click", () => {
-      if (selectedNode) {
-        vscode.postMessage({ type: "copyValue", nodeId: selectedNode.id });
-      }
-    });
-    window.addEventListener("message", (event) => {
-      if (event.data.type === "data") {
-        rows = event.data.nodes;
-        truncated = event.data.truncated;
-        render();
-      }
-    });
-    vscode.postMessage({ type: "ready" });
   </script>
 </body>
 </html>`;

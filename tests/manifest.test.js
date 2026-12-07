@@ -9,10 +9,14 @@ test("contributes the Explorer to JSON and JSONC editor context menus", async ()
   const manifest = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
   const menuItems = manifest.contributes.menus["editor/context"];
   const explorerItem = menuItems.find((item) => item.command === "jsonStudio.openExplorer");
+  const workbenchItem = menuItems.find((item) => item.command === "jsonStudio.openWorkbench");
 
   assert.ok(explorerItem, "The Explorer command should be available from the editor context menu.");
   assert.equal(explorerItem.when, "editorLangId == json || editorLangId == jsonc");
   assert.equal(explorerItem.group, "navigation");
+  assert.ok(workbenchItem, "The Workbench command should be available from the editor context menu.");
+  assert.equal(workbenchItem.when, "editorLangId == json || editorLangId == jsonc");
+  assert.equal(workbenchItem.group, "navigation");
 });
 
 test("declares the canonical GitHub repository and an included MIT license", async () => {
@@ -23,6 +27,17 @@ test("declares the canonical GitHub repository and an included MIT license", asy
   assert.equal(manifest.repository.url, "https://github.com/Mosberg/json-studio.git");
   assert.equal(manifest.license, "MIT");
   assert.match(license, /^MIT License/);
+});
+
+test("documents the researched capabilities and 48 unique project references", async () => {
+  const possible = await readFile(path.join(root, "POSSIBLE.md"), "utf8");
+  const repositories = [...possible.matchAll(/\]\(https:\/\/github\.com\/([^/]+\/[^)]+)\)/g)]
+    .map((match) => match[1]);
+
+  assert.equal(repositories.length, 48);
+  assert.equal(new Set(repositories).size, 48);
+  assert.match(possible, /not a promise, release schedule/);
+  assert.match(possible, /Workbench foundation/);
 });
 
 test("keeps development and roadmap files out of the VSIX", async () => {
@@ -38,7 +53,8 @@ test("keeps development and roadmap files out of the VSIX", async () => {
     "PLAN.md",
     "TODO.md",
     "MISSING.md",
-    "MAYBE.md"
+    "MAYBE.md",
+    "POSSIBLE.md"
   ]) {
     assert.ok(
       ignoreRules.split(/\r?\n/).includes(ignoredPath),

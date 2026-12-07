@@ -52,13 +52,32 @@
 - [x] Add keyboard navigation and roving focus to the JSON/JSONC Explorer tree.
 - [x] Add tag-triggered release checks and draft GitHub Releases with version validation and a VSIX attachment; require maintainer review before publication.
 
+## Unified Workbench
+
+- [x] Add a single Workbench webview reachable from the editor context menu and Command Palette.
+- [x] Add collapsible Tree, bounded parent-child Graph, and selected-node Graph views with source selection and guarded JSON Pointer/value copy.
+- [x] Expose existing JSON commands and a JSONL/NDJSON file picker through a fixed action allowlist.
+- [x] Add User/Workspace settings controls with range validation and explicit error reporting.
+- [ ] Verify Workbench command activation, view markup, settings delivery/rejection, action allowlisting, and stale node behavior in the Extension Host. Tests are implemented, but local host runs currently stall after activating the extension without returning a test result.
+- [ ] Consider graph zoom/pan, saved layouts, and richer graph search only after user testing and separate performance/accessibility limits.
+- [ ] Evaluate array data grids, query, conversion, diff, and code generation as separate candidates; do not treat them as Workbench gaps that must all ship.
+
+The complete research inventory and 48 GitHub references are in [POSSIBLE.md](./POSSIBLE.md). Update this list when a candidate becomes a committed task; optional ideas remain out of scope until then.
+
 <!-- AUTO-PROGRESS:START -->
-**Roadmap progress:** [#########-] 92% (11/12 complete).
-**Updated:** 2026-12-07 16:17 UTC
+**Roadmap progress:** [#########-] 86% (12/14 complete; 1 in progress).
+**Updated:** 2026-12-07 17:01 UTC
 **Workspace changes since the latest commit:**
+  - `.vscodeignore`
+  - `MAYBE.md`
+  - `POSSIBLE.md`
   - `README.md`
   - `package.json`
+  - `src/extension.ts`
+  - `src/workbench-html.ts`
+  - `tests/extension/index.js`
   - `tests/manifest.test.js`
+  - `tests/workbench-html.test.js`
 
 This section refreshes during `npm run watch` and before `npm run compile`.
 <!-- AUTO-PROGRESS:END -->

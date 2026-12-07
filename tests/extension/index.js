@@ -40,6 +40,7 @@ async function run() {
     "jsonStudio.escape",
     "jsonStudio.unescape",
     "jsonStudio.openExplorer",
+    "jsonStudio.openWorkbench",
     "jsonStudio.previewJsonl"
   ]) {
     assert.ok(commands.includes(command), `Expected contributed command ${command}.`);
@@ -193,10 +194,12 @@ async function run() {
   let explorerPanel;
   let explorerData;
   let explorerMessageHandler;
+  let workbenchMessages = [];
   vscode.window.createWebviewPanel = function (...args) {
     explorerPanel = originalCreateWebviewPanel.apply(vscode.window, args);
     const originalPostMessage = explorerPanel.webview.postMessage;
     explorerPanel.webview.postMessage = function (message) {
+      workbenchMessages.push(message);
       if (message.type === "data") {
         explorerData = message;
       }
@@ -212,7 +215,7 @@ async function run() {
   try {
     await vscode.commands.executeCommand("jsonStudio.openExplorer");
     assert.ok(
-      await waitForTab("JSON Explorer"),
+      await waitForTab("JSON Studio Workbench"),
       "The Explorer should open for a valid JSONC document."
     );
     assert.ok(
@@ -220,6 +223,9 @@ async function run() {
       "The Explorer should receive the parsed nodes."
     );
     assert.match(explorerPanel.webview.html, /role="tree" aria-label="JSON nodes"/);
+    assert.match(explorerPanel.webview.html, /data-start-tab="tree"/);
+    assert.match(explorerPanel.webview.html, /data-view="graph"/);
+    assert.match(explorerPanel.webview.html, /data-view="nodeGraph"/);
     assert.match(explorerPanel.webview.html, /event\.key === "ArrowDown"/);
     assert.match(explorerPanel.webview.html, /event\.key === "ArrowUp"/);
     assert.match(explorerPanel.webview.html, /event\.key === "Home"/);
@@ -289,7 +295,47 @@ async function run() {
       explorerEditor.document.offsetAt(explorerEditor.selection.end),
       selectionBeforeStaleNode.end
     );
-    assert.match(staleNodeWarning, /Explorer is out of date/);
+    assert.match(staleNodeWarning, /Workbench is out of date/);
+
+    explorerPanel = undefined;
+    explorerData = undefined;
+    explorerMessageHandler = undefined;
+    workbenchMessages = [];
+    await vscode.commands.executeCommand("jsonStudio.openWorkbench");
+    assert.ok(
+      await waitForTab("JSON Studio Workbench"),
+      "The full Workbench command should open its webview."
+    );
+    assert.ok(
+      await waitForExplorerData(() => explorerData),
+      "The Workbench should receive nodes and its current settings."
+    );
+    assert.match(explorerPanel.webview.html, /data-start-tab="tools"/);
+    assert.ok(Number.isInteger(explorerData.settings.editableMaxMB));
+    assert.ok(Number.isInteger(explorerData.settings.explorerMaxNodes));
+    const textBeforeWorkbenchCommand = explorerEditor.document.getText();
+    await explorerMessageHandler({ type: "runCommand", action: "format" });
+    assert.notEqual(explorerEditor.document.getText(), textBeforeWorkbenchCommand);
+    assert.match(explorerEditor.document.getText(), /\/\/ retained comment/);
+    assert.ok(
+      workbenchMessages.some((message) => message.type === "actionComplete"),
+      "The Workbench should report command completion."
+    );
+    await explorerMessageHandler({
+      type: "saveSettings",
+      editableMaxMB: 101,
+      explorerMaxNodes: 5000,
+      target: "user"
+    });
+    assert.ok(
+      workbenchMessages.some((message) => message.type === "settingsError"),
+      "The Workbench should report invalid settings instead of persisting them."
+    );
+    await explorerMessageHandler({ type: "runCommand", action: "__proto__" });
+    assert.ok(
+      workbenchMessages.some((message) => message.type === "actionError"),
+      "The Workbench should reject commands outside its allowlist."
+    );
   } finally {
     vscode.window.createWebviewPanel = originalCreateWebviewPanel;
   }
@@ -610,4 +656,13 @@ async function waitForSchemaCompletion(uri, position) {
   return items;
 }
 
-module.exports = { run };
+async function runWithErrorLogging() {
+  try {
+    await run();
+  } catch (error) {
+    console.error("JSON Studio Extension Host test failed:", error);
+    throw error;
+  }
+}
+
+module.exports = { run: runWithErrorLogging };

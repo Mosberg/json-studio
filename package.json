@@ -25,6 +25,7 @@
   "activationEvents": [
     "onLanguage:json",
     "onLanguage:jsonc",
+    "onCommand:jsonStudio.openWorkbench",
     "onCommand:jsonStudio.previewJsonl"
   ],
   "contributes": {
@@ -58,6 +59,10 @@
         "title": "JSON Studio: Open JSON Explorer"
       },
       {
+        "command": "jsonStudio.openWorkbench",
+        "title": "JSON Studio: Open Workbench"
+      },
+      {
         "command": "jsonStudio.previewJsonl",
         "title": "JSON Studio: Preview JSONL / NDJSON"
       }
@@ -66,6 +71,11 @@
       "editor/context": [
         {
           "command": "jsonStudio.openExplorer",
+          "when": "editorLangId == json || editorLangId == jsonc",
+          "group": "navigation"
+        },
+        {
+          "command": "jsonStudio.openWorkbench",
           "when": "editorLangId == json || editorLangId == jsonc",
           "group": "navigation"
         }

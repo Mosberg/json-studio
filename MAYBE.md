@@ -1,6 +1,6 @@
 # JSON Studio Maybe Backlog
 
-This is an optional idea bank, not a commitment or a claim that the features exist. Promote an idea into [PLAN.md](./PLAN.md) and [TODO.md](./TODO.md) only after deciding it is worth building. The committed priorities are JSON/JSONC reliability, completing JSONL/NDJSON workflows, and integrating with VS Code's JSON Schema service.
+This is an optional idea bank, not a commitment or a claim that the features exist. The bounded Tree/Graph/Node Graph Workbench is tracked as a committed foundation in [PLAN.md](./PLAN.md); the broader product and repository research is in [POSSIBLE.md](./POSSIBLE.md). Promote additional ideas into [PLAN.md](./PLAN.md) and [TODO.md](./TODO.md) only after deciding they are worth building.
 
 ## Optional format support
 
@@ -53,7 +53,7 @@ This is an optional idea bank, not a commitment or a claim that the features exi
 ## Other speculative product capabilities
 
 - **Streaming large-JSON editor:** A read-only or lazy tree/preview for files beyond current transformation and Explorer limits; consider a custom editor only after specifying editing, save, undo, and remote-workspace behavior.
-- **Advanced data workbench:** Query playground, array-field analysis, graph visualization, structural diff, cross-format conversion, and code generation. Each should be a separate, testable module rather than an all-at-once feature bundle.
+- **Advanced data workbench:** Query playground, array-field analysis, richer graph visualization, structural diff, cross-format conversion, and code generation. Each should be a separate, testable module rather than an all-at-once feature bundle.
 - **Dedicated schema discovery:** SchemaStore catalog lookup or schema-selection helpers only if they improve on VS Code's native JSON Schema service without duplicating validation or changing source files.
 - **Schema-driven sample generation:** Create example documents from an active schema with deterministic output and explicit handling of required fields and references.
 
