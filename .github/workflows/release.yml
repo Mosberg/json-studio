@@ -1,0 +1,114 @@
+name: Draft Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate release tag
+        run: node scripts/validate-release-tag.js
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check types
+        run: npm run check-types
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+
+      - name: Run release checks
+        run: npm run release:check
+
+      - name: Upload VSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: json-studio-release-vsix
+          path: json-studio-*.vsix
+          if-no-files-found: error
+          retention-days: 7
+
+  vscode-compatibility:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - 1.90.0
+          - 1.120.0
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build extension
+        run: npm run compile
+
+      - name: Run Extension Host compatibility tests
+        run: node tests/run-extension-tests.js --version=${{ matrix.version }}
+
+  create-draft-release:
+    runs-on: windows-latest
+    needs:
+      - verify
+      - vscode-compatibility
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download VSIX
+        uses: actions/download-artifact@v4
+        with:
+          name: json-studio-release-vsix
+          path: release-assets
+
+      - name: Create draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          node scripts/validate-release-tag.js
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+          $vsixFiles = @(Get-ChildItem release-assets -Filter "json-studio-*.vsix" -File)
+          if ($vsixFiles.Count -ne 1) {
+            throw "Expected one VSIX release asset, found $($vsixFiles.Count)."
+          }
+
+          $releaseArgs = @(
+            "release", "create", $env:GITHUB_REF_NAME, $vsixFiles[0].FullName,
+            "--draft", "--generate-notes", "--verify-tag",
+            "--title", "JSON Studio $env:GITHUB_REF_NAME"
+          )
+          & gh @releaseArgs
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }

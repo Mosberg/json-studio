@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">JSON Studio preview</title>
+  <desc id="description">An illustrative JSON Studio interface showing a searchable structured JSONL table.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111d2d"/>
+      <stop offset="1" stop-color="#0a111d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#80f2da"/>
+      <stop offset="1" stop-color="#39bde0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#02060b" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="900" fill="url(#background)"/>
+  <circle cx="1300" cy="70" r="330" fill="#1e4b62" opacity=".12"/>
+  <circle cx="130" cy="850" r="310" fill="#244b82" opacity=".08"/>
+  <g transform="translate(72 68) scale(.12)">
+    <rect width="512" height="512" rx="112" fill="#101a2a"/>
+    <path d="M207 116h-18c-27 0-42 17-42 43v39c0 25-11 43-35 58 24 14 35 32 35 58v39c0 26 15 43 42 43h18"
+          fill="none" stroke="url(#accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="25"/>
+    <path d="M305 116h18c27 0 42 17 42 43v39c0 25 11 43 35 58-24 14-35 32-35 58v39c0 26-15 43-42 43h-18"
+          fill="none" stroke="url(#accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="25"/>
+    <path d="M219 194h91M219 256h112M219 318h76" fill="none" stroke="#d8e6f4" stroke-linecap="round" stroke-width="17"/>
+    <circle cx="202" cy="194" r="13" fill="#f3c86a"/>
+    <circle cx="202" cy="256" r="13" fill="#80f2da"/>
+    <circle cx="202" cy="318" r="13" fill="#83a9ff"/>
+  </g>
+  <text x="146" y="102" fill="#eaf3fb" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1">JSON STUDIO</text>
+  <text x="1135" y="101" fill="#9cb1c8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2">LOCAL-FIRST JSON WORKBENCH</text>
+  <path d="M72 136h1296" stroke="#304254" stroke-opacity=".75"/>
+  <text x="82" y="218" fill="#f1f6fb" font-family="Segoe UI, Arial, sans-serif" font-size="49" font-weight="700">Make JSON easier</text>
+  <text x="82" y="276" fill="#80f2da" font-family="Segoe UI, Arial, sans-serif" font-size="49" font-weight="700">to explore.</text>
+  <text x="84" y="320" fill="#aebfd0" font-family="Segoe UI, Arial, sans-serif" font-size="19">Format, inspect and search structured data without leaving VS Code.</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">
+    <rect x="84" y="346" width="130" height="34" rx="17" fill="#1b3441" stroke="#376c71"/>
+    <text x="104" y="368" fill="#9cf0dd">JSON / JSONC</text>
+    <rect x="226" y="346" width="166" height="34" rx="17" fill="#1c2a43" stroke="#3a537a"/>
+    <text x="246" y="368" fill="#b5ccff">JSONL / NDJSON</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="72" y="414" width="1296" height="414" rx="18" fill="#111a26" stroke="#354658" stroke-width="2"/>
+    <path d="M90 414h1260a18 18 0 0 1 18 18v48H72v-48a18 18 0 0 1 18-18z" fill="#182330"/>
+    <circle cx="101" cy="448" r="6" fill="#f27675"/>
+    <circle cx="123" cy="448" r="6" fill="#eabf67"/>
+    <circle cx="145" cy="448" r="6" fill="#70d6a5"/>
+    <text x="181" y="454" fill="#d9e5ef" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">JSONL Preview: events.jsonl</text>
+    <rect x="906" y="431" width="375" height="32" rx="6" fill="#0d141e" stroke="#3b4b5c"/>
+    <circle cx="925" cy="447" r="6" fill="none" stroke="#93a9bf" stroke-width="2"/>
+    <path d="m930 452 5 5" stroke="#93a9bf" stroke-width="2" stroke-linecap="round"/>
+    <text x="944" y="452" fill="#8597a9" font-family="Segoe UI, Arial, sans-serif" font-size="13">Search all records...</text>
+    <text x="1301" y="452" fill="#84e8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="end">1,248 matches</text>
+    <path d="M72 480h1296" stroke="#344354"/>
+    <rect x="73" y="481" width="190" height="346" fill="#131e2b"/>
+    <text x="96" y="520" fill="#8498ad" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">EXPLORER</text>
+    <rect x="91" y="541" width="152" height="36" rx="6" fill="#203647"/>
+    <circle cx="110" cy="559" r="4" fill="#80f2da"/>
+    <text x="124" y="564" fill="#e4eef7" font-family="Segoe UI, Arial, sans-serif" font-size="13">records.jsonl</text>
+    <text x="118" y="604" fill="#8fa3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">›  1,248 records</text>
+    <text x="118" y="637" fill="#8fa3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">›  6 fields</text>
+    <rect x="91" y="668" width="152" height="34" rx="6" fill="#172536"/>
+    <path d="M106 685h10M111 680v10" stroke="#8ca7c1" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="124" y="690" fill="#a9bacb" font-family="Segoe UI, Arial, sans-serif" font-size="12">Open JSONL</text>
+    <path d="M263 480v348" stroke="#344354"/>
+    <rect x="263" y="481" width="1105" height="42" fill="#151f2c"/>
+    <text x="292" y="508" fill="#8296aa" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LINE</text>
+    <text x="415" y="508" fill="#8296aa" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">ID</text>
+    <text x="562" y="508" fill="#8296aa" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">EVENT</text>
+    <text x="951" y="508" fill="#8296aa" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">SERVICE</text>
+    <text x="1200" y="508" fill="#8296aa" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">TYPE</text>
+    <g font-family="Cascadia Code, Consolas, monospace" font-size="13">
+      <rect x="264" y="524" width="1104" height="59" fill="#14202d"/>
+      <rect x="264" y="642" width="1104" height="59" fill="#14202d"/>
+      <text x="292" y="559" fill="#7fa7cd">Line 12</text>
+      <text x="415" y="559" fill="#d4e0ea">evt_204</text>
+      <text x="562" y="559" fill="#e2c47d">user.signed_in</text>
+      <text x="951" y="559" fill="#a7c7dc">identity-api</text>
+      <text x="1200" y="559" fill="#80e4cf">Object</text>
+      <text x="292" y="618" fill="#7fa7cd">Line 13</text>
+      <text x="415" y="618" fill="#d4e0ea">evt_205</text>
+      <text x="562" y="618" fill="#e2c47d">session.created</text>
+      <text x="951" y="618" fill="#a7c7dc">session-api</text>
+      <text x="1200" y="618" fill="#80e4cf">Object</text>
+      <text x="292" y="677" fill="#7fa7cd">Line 14</text>
+      <text x="415" y="677" fill="#d4e0ea">evt_206</text>
+      <text x="562" y="677" fill="#e2c47d">user.updated</text>
+      <text x="951" y="677" fill="#a7c7dc">profile-api</text>
+      <text x="1200" y="677" fill="#80e4cf">Object</text>
+      <text x="292" y="736" fill="#7fa7cd">Line 15</text>
+      <text x="415" y="736" fill="#d4e0ea">evt_207</text>
+      <text x="562" y="736" fill="#e2c47d">audit.recorded</text>
+      <text x="951" y="736" fill="#a7c7dc">audit-api</text>
+      <text x="1200" y="736" fill="#80e4cf">Object</text>
+    </g>
+    <path d="M263 583h1105M263 642h1105M263 701h1105M263 760h1105" stroke="#2d3b4a"/>
+    <rect x="263" y="779" width="1105" height="48" fill="#111a26"/>
+    <text x="292" y="809" fill="#8195a9" font-family="Segoe UI, Arial, sans-serif" font-size="12">Search is local. Open a row to inspect the JSON record.</text>
+    <text x="1335" y="809" fill="#9aafc4" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="end">Page 1 of 25</text>
+  </g>
+</svg>

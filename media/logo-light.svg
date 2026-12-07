@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120" role="img" aria-labelledby="title">
+  <title id="title">JSON Studio</title>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17283c"/>
+      <stop offset="1" stop-color="#0b1422"/>
+    </linearGradient>
+    <linearGradient id="brace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#80f2da"/>
+      <stop offset="1" stop-color="#39bde0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14 8) scale(.2)">
+    <rect width="512" height="512" rx="112" fill="url(#surface)"/>
+    <circle cx="256" cy="256" r="205" fill="none" stroke="#90a9c2" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M207 116h-18c-27 0-42 17-42 43v39c0 25-11 43-35 58 24 14 35 32 35 58v39c0 26 15 43 42 43h18"
+          fill="none" stroke="url(#brace)" stroke-linecap="round" stroke-linejoin="round" stroke-width="25"/>
+    <path d="M305 116h18c27 0 42 17 42 43v39c0 25 11 43 35 58-24 14-35 32-35 58v39c0 26-15 43-42 43h-18"
+          fill="none" stroke="url(#brace)" stroke-linecap="round" stroke-linejoin="round" stroke-width="25"/>
+    <path d="M219 194h91M219 256h112M219 318h76" fill="none" stroke="#d8e6f4" stroke-linecap="round" stroke-width="17"/>
+    <circle cx="202" cy="194" r="13" fill="#f3c86a"/>
+    <circle cx="202" cy="256" r="13" fill="#80f2da"/>
+    <circle cx="202" cy="318" r="13" fill="#83a9ff"/>
+  </g>
+  <text x="132" y="67" fill="#17283c" font-family="Segoe UI, Arial, sans-serif" font-size="39" font-weight="700" letter-spacing=".4">JSON</text>
+  <text x="134" y="94" fill="#526982" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="5">STUDIO</text>
+  <path d="M255 32v56" stroke="#9eafbf"/>
+  <text x="278" y="66" fill="#344b62" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing=".3">Explore data with clarity</text>
+</svg>

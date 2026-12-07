@@ -1,0 +1,52 @@
+{
+  "milestones": [
+    {
+      "title": "Core JSON and JSONC editing commands",
+      "status": "complete"
+    },
+    {
+      "title": "Worker-backed transformations and structural Explorer",
+      "status": "complete"
+    },
+    {
+      "title": "Worker regression test baseline",
+      "status": "complete"
+    },
+    {
+      "title": "VS Code extension-host integration tests",
+      "status": "complete"
+    },
+    {
+      "title": "Brand identity and extension media assets",
+      "status": "complete"
+    },
+    {
+      "title": "JSON and JSONC reliability and Explorer coverage",
+      "status": "complete"
+    },
+    {
+      "title": "Large-file and JSONL workflows",
+      "status": "complete"
+    },
+    {
+      "title": "VS Code JSON Schema service integration",
+      "status": "complete"
+    },
+    {
+      "title": "Version-validated draft GitHub release workflow",
+      "status": "complete"
+    },
+    {
+      "title": "F5 Extension Host development workflow",
+      "status": "complete"
+    },
+    {
+      "title": "Generated JSON, JSONC, JSONL, and NDJSON fixtures",
+      "status": "complete"
+    },
+    {
+      "title": "Optional productivity workbench",
+      "status": "planned"
+    }
+  ]
+}

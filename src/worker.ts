@@ -86,9 +86,42 @@ function structuralSignature(node: JsonNode, text: string): string {
 }
 
 function repairDocument(text: string): string {
+  if (containsCommentSyntax(text)) {
+    throw new Error(
+      "Repair cannot preserve JSONC comments. Use Format Document to keep comments."
+    );
+  }
+
   const repaired = jsonrepair(text);
   JSON.parse(repaired);
   return repaired;
+}
+
+function containsCommentSyntax(text: string): boolean {
+  let quote: "\"" | "'" | "`" | undefined;
+
+  for (let index = 0; index < text.length; index += 1) {
+    const character = text[index];
+    if (quote) {
+      if (character === "\\") {
+        index += 1;
+      } else if (character === quote) {
+        quote = undefined;
+      }
+      continue;
+    }
+
+    if (character === "\"" || character === "'" || character === "`") {
+      quote = character;
+    } else if (
+      character === "/" &&
+      (text[index + 1] === "/" || text[index + 1] === "*")
+    ) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 function sortKeys(text: string): string {

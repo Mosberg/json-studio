@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">JSON Studio</title>
+  <desc id="description">A pair of turquoise braces framing three structured data fields.</desc>
+  <defs>
+    <linearGradient id="brace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#80f2da"/>
+      <stop offset="1" stop-color="#39bde0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(-24 -20) scale(1.1)">
+    <path d="M207 116h-18c-27 0-42 17-42 43v39c0 25-11 43-35 58 24 14 35 32 35 58v39c0 26 15 43 42 43h18"
+          fill="none" stroke="url(#brace)" stroke-linecap="round" stroke-linejoin="round" stroke-width="25"/>
+    <path d="M305 116h18c27 0 42 17 42 43v39c0 25 11 43 35 58-24 14-35 32-35 58v39c0 26-15 43-42 43h-18"
+          fill="none" stroke="url(#brace)" stroke-linecap="round" stroke-linejoin="round" stroke-width="25"/>
+    <path d="M219 194h91M219 256h112M219 318h76" fill="none" stroke="#d8e6f4" stroke-linecap="round" stroke-width="17"/>
+    <circle cx="202" cy="194" r="13" fill="#f3c86a"/>
+    <circle cx="202" cy="256" r="13" fill="#80f2da"/>
+    <circle cx="202" cy="318" r="13" fill="#83a9ff"/>
+  </g>
+</svg>

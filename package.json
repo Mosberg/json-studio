@@ -9,10 +9,10 @@
     "url": "https://www.github.com/Mosberg"
   },
   "repository": {
-    "type": "Github",
-    "directory": "json-studio",
-    "url": "https://www.github.com/Mosberg/json-studio"
+    "type": "git",
+    "url": "https://github.com/AwesomeCatalogue/json-studio.git"
   },
+  "icon": "media/icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
@@ -24,7 +24,8 @@
   "main": "./dist/extension.js",
   "activationEvents": [
     "onLanguage:json",
-    "onLanguage:jsonc"
+    "onLanguage:jsonc",
+    "onCommand:jsonStudio.previewJsonl"
   ],
   "contributes": {
     "commands": [
@@ -55,8 +56,28 @@
       {
         "command": "jsonStudio.openExplorer",
         "title": "JSON Studio: Open JSON Explorer"
+      },
+      {
+        "command": "jsonStudio.previewJsonl",
+        "title": "JSON Studio: Preview JSONL / NDJSON"
       }
     ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jsonStudio.openExplorer",
+          "when": "editorLangId == json || editorLangId == jsonc",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "jsonStudio.previewJsonl",
+          "when": "resourceScheme == file && (resourceExtname == .jsonl || resourceExtname == .ndjson)",
+          "group": "navigation"
+        }
+      ]
+    },
     "configuration": {
       "title": "JSON Studio",
       "properties": {
@@ -65,7 +86,7 @@
           "default": 10,
           "minimum": 1,
           "maximum": 100,
-          "description": "Maximum document size in MiB for JSON Studio transformations."
+          "description": "Maximum document size in MiB for JSON Studio transformations and Explorer."
         },
         "jsonStudio.explorerMaxNodes": {
           "type": "number",
@@ -78,16 +99,32 @@
     }
   },
   "scripts": {
-    "compile": "node esbuild.js",
+    "compile": "node scripts/update-progress.js && node esbuild.js",
+    "generate:media": "node scripts/generate-media.js",
+    "generate:fixtures": "node scripts/generate-fixtures.js && node scripts/update-progress.js",
     "watch": "node esbuild.js --watch",
     "check-types": "tsc --noEmit",
+    "test": "npm run compile && node --test && node tests/run-extension-tests.js",
+    "test:extension": "npm run compile && node tests/run-extension-tests.js",
+    "test:extension:min": "npm run compile && node tests/run-extension-tests.js --version=1.90.0",
+    "test:extension:intermediate": "npm run compile && node tests/run-extension-tests.js --version=1.120.0",
+    "package:vsix": "vsce package --no-dependencies",
+    "release:check": "npm test && npm run package:vsix",
     "vscode:prepublish": "npm run compile"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@vscode/vsce": "^4.1.1",
     "@types/node": "^22.15.0",
     "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^2.5.2",
     "esbuild": "^0.25.0",
     "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.10"
+    }
   },
   "dependencies": {
     "jsonc-parser": "^3.3.1",

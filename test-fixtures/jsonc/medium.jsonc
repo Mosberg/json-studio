@@ -1,0 +1,2986 @@
+// JSONC sample: comments and trailing commas are intentional.
+{
+  "metadata": {
+    "fixture": "JSON Studio synthetic sample",
+    "format": "jsonc",
+    "sizeTier": "medium",
+    "targetBytes": 65536
+  },
+  "records": [
+    {
+      "id": "event-0000001",
+      "sequence": 1,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:01:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 37,
+      "payload": {
+        "region": "north",
+        "amount": 0.37,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 0.1
+        },
+        "context": "context-1"
+      }
+    },
+    {
+      "id": "event-0000002",
+      "sequence": 2,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:02:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 74,
+      "payload": {
+        "region": "south",
+        "amount": 0.74,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 0.2
+        },
+        "context": "context-2"
+      }
+    },
+    {
+      "id": "event-0000003",
+      "sequence": 3,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:03:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 111,
+      "payload": {
+        "region": "east",
+        "amount": 1.11,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 0.3
+        },
+        "context": "context-3"
+      }
+    },
+    {
+      "id": "event-0000004",
+      "sequence": 4,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:04:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 148,
+      "payload": {
+        "region": "west",
+        "amount": 1.48,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 0.4
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000005",
+      "sequence": 5,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:05:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 185,
+      "payload": {
+        "region": "north",
+        "amount": 1.85,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 0.5
+        },
+        "context": "context-5"
+      }
+    },
+    {
+      "id": "event-0000006",
+      "sequence": 6,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:06:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 222,
+      "payload": {
+        "region": "south",
+        "amount": 2.22,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 0.6
+        },
+        "context": "context-6"
+      }
+    },
+    {
+      "id": "event-0000007",
+      "sequence": 7,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:07:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 259,
+      "payload": {
+        "region": "east",
+        "amount": 2.59,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 0.7
+        },
+        "context": "context-7"
+      }
+    },
+    {
+      "id": "event-0000008",
+      "sequence": 8,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:08:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 296,
+      "payload": {
+        "region": "west",
+        "amount": 2.96,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 0.8
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000009",
+      "sequence": 9,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:09:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "warning",
+      "active": false,
+      "durationMs": 333,
+      "payload": {
+        "region": "north",
+        "amount": 3.33,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 0.9
+        },
+        "context": "context-9"
+      }
+    },
+    {
+      "id": "event-0000010",
+      "sequence": 10,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:10:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 370,
+      "payload": {
+        "region": "south",
+        "amount": 3.7,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 1
+        },
+        "context": "context-10"
+      }
+    },
+    {
+      "id": "event-0000011",
+      "sequence": 11,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:11:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 407,
+      "payload": {
+        "region": "east",
+        "amount": 4.07,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 1.1
+        },
+        "context": "context-11"
+      }
+    },
+    {
+      "id": "event-0000012",
+      "sequence": 12,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:12:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 444,
+      "payload": {
+        "region": "west",
+        "amount": 4.44,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 1.2
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000013",
+      "sequence": 13,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:13:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 481,
+      "payload": {
+        "region": "north",
+        "amount": 4.81,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 1.3
+        },
+        "context": "context-13"
+      }
+    },
+    {
+      "id": "event-0000014",
+      "sequence": 14,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:14:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 518,
+      "payload": {
+        "region": "south",
+        "amount": 5.18,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 1.4
+        },
+        "context": "context-14"
+      }
+    },
+    {
+      "id": "event-0000015",
+      "sequence": 15,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:15:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 555,
+      "payload": {
+        "region": "east",
+        "amount": 5.55,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 1.5
+        },
+        "context": "context-15"
+      }
+    },
+    {
+      "id": "event-0000016",
+      "sequence": 16,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:16:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 592,
+      "payload": {
+        "region": "west",
+        "amount": 5.92,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 1.6
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000017",
+      "sequence": 17,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:17:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 629,
+      "payload": {
+        "region": "north",
+        "amount": 6.29,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 1.7
+        },
+        "context": "context-17"
+      }
+    },
+    {
+      "id": "event-0000018",
+      "sequence": 18,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:18:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "warning",
+      "active": true,
+      "durationMs": 666,
+      "payload": {
+        "region": "south",
+        "amount": 6.66,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 1.8
+        },
+        "context": "context-18"
+      }
+    },
+    {
+      "id": "event-0000019",
+      "sequence": 19,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:19:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 703,
+      "payload": {
+        "region": "east",
+        "amount": 7.03,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 1.9
+        },
+        "context": "context-19"
+      }
+    },
+    {
+      "id": "event-0000020",
+      "sequence": 20,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:20:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 740,
+      "payload": {
+        "region": "west",
+        "amount": 7.4,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 2
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000021",
+      "sequence": 21,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:21:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 777,
+      "payload": {
+        "region": "north",
+        "amount": 7.77,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 2.1
+        },
+        "context": "context-21"
+      }
+    },
+    {
+      "id": "event-0000022",
+      "sequence": 22,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:22:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 814,
+      "payload": {
+        "region": "south",
+        "amount": 8.14,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 2.2
+        },
+        "context": "context-22"
+      }
+    },
+    {
+      "id": "event-0000023",
+      "sequence": 23,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:23:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 851,
+      "payload": {
+        "region": "east",
+        "amount": 8.51,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 2.3
+        },
+        "context": "context-23"
+      }
+    },
+    {
+      "id": "event-0000024",
+      "sequence": 24,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:24:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 888,
+      "payload": {
+        "region": "west",
+        "amount": 8.88,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 2.4
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000025",
+      "sequence": 25,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:25:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 925,
+      "payload": {
+        "region": "north",
+        "amount": 9.25,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 2.5
+        },
+        "context": "context-25"
+      }
+    },
+    {
+      "id": "event-0000026",
+      "sequence": 26,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:26:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 962,
+      "payload": {
+        "region": "south",
+        "amount": 9.62,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 2.6
+        },
+        "context": "context-26"
+      }
+    },
+    {
+      "id": "event-0000027",
+      "sequence": 27,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:27:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "warning",
+      "active": false,
+      "durationMs": 999,
+      "payload": {
+        "region": "east",
+        "amount": 9.99,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 2.7
+        },
+        "context": "context-27"
+      }
+    },
+    {
+      "id": "event-0000028",
+      "sequence": 28,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:28:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1036,
+      "payload": {
+        "region": "west",
+        "amount": 10.36,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 2.8
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000029",
+      "sequence": 29,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:29:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1073,
+      "payload": {
+        "region": "north",
+        "amount": 10.73,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 2.9
+        },
+        "context": "context-29"
+      }
+    },
+    {
+      "id": "event-0000030",
+      "sequence": 30,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:30:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1110,
+      "payload": {
+        "region": "south",
+        "amount": 11.1,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 3
+        },
+        "context": "context-30"
+      }
+    },
+    {
+      "id": "event-0000031",
+      "sequence": 31,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:31:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1147,
+      "payload": {
+        "region": "east",
+        "amount": 11.47,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 3.1
+        },
+        "context": "context-31"
+      }
+    },
+    {
+      "id": "event-0000032",
+      "sequence": 32,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:32:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1184,
+      "payload": {
+        "region": "west",
+        "amount": 11.84,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 3.2
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000033",
+      "sequence": 33,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:33:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1221,
+      "payload": {
+        "region": "north",
+        "amount": 12.21,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 3.3
+        },
+        "context": "context-33"
+      }
+    },
+    {
+      "id": "event-0000034",
+      "sequence": 34,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:34:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1258,
+      "payload": {
+        "region": "south",
+        "amount": 12.58,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 3.4
+        },
+        "context": "context-34"
+      }
+    },
+    {
+      "id": "event-0000035",
+      "sequence": 35,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:35:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1295,
+      "payload": {
+        "region": "east",
+        "amount": 12.95,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 3.5
+        },
+        "context": "context-35"
+      }
+    },
+    {
+      "id": "event-0000036",
+      "sequence": 36,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:36:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "warning",
+      "active": true,
+      "durationMs": 1332,
+      "payload": {
+        "region": "west",
+        "amount": 13.32,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 3.6
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000037",
+      "sequence": 37,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:37:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1369,
+      "payload": {
+        "region": "north",
+        "amount": 13.69,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 3.7
+        },
+        "context": "context-37"
+      }
+    },
+    {
+      "id": "event-0000038",
+      "sequence": 38,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:38:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1406,
+      "payload": {
+        "region": "south",
+        "amount": 14.06,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 3.8
+        },
+        "context": "context-38"
+      }
+    },
+    {
+      "id": "event-0000039",
+      "sequence": 39,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:39:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1443,
+      "payload": {
+        "region": "east",
+        "amount": 14.43,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 3.9
+        },
+        "context": "context-39"
+      }
+    },
+    {
+      "id": "event-0000040",
+      "sequence": 40,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:40:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1480,
+      "payload": {
+        "region": "west",
+        "amount": 14.8,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 4
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000041",
+      "sequence": 41,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:41:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1517,
+      "payload": {
+        "region": "north",
+        "amount": 15.17,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 4.1
+        },
+        "context": "context-41"
+      }
+    },
+    {
+      "id": "event-0000042",
+      "sequence": 42,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:42:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1554,
+      "payload": {
+        "region": "south",
+        "amount": 15.54,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 4.2
+        },
+        "context": "context-42"
+      }
+    },
+    {
+      "id": "event-0000043",
+      "sequence": 43,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:43:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1591,
+      "payload": {
+        "region": "east",
+        "amount": 15.91,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 4.3
+        },
+        "context": "context-43"
+      }
+    },
+    {
+      "id": "event-0000044",
+      "sequence": 44,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:44:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1628,
+      "payload": {
+        "region": "west",
+        "amount": 16.28,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 4.4
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000045",
+      "sequence": 45,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:45:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "warning",
+      "active": false,
+      "durationMs": 1665,
+      "payload": {
+        "region": "north",
+        "amount": 16.65,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 4.5
+        },
+        "context": "context-45"
+      }
+    },
+    {
+      "id": "event-0000046",
+      "sequence": 46,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:46:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1702,
+      "payload": {
+        "region": "south",
+        "amount": 17.02,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 4.6
+        },
+        "context": "context-46"
+      }
+    },
+    {
+      "id": "event-0000047",
+      "sequence": 47,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:47:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1739,
+      "payload": {
+        "region": "east",
+        "amount": 17.39,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 4.7
+        },
+        "context": "context-47"
+      }
+    },
+    {
+      "id": "event-0000048",
+      "sequence": 48,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:48:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1776,
+      "payload": {
+        "region": "west",
+        "amount": 17.76,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 4.8
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000049",
+      "sequence": 49,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:49:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1813,
+      "payload": {
+        "region": "north",
+        "amount": 18.13,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 4.9
+        },
+        "context": "context-49"
+      }
+    },
+    {
+      "id": "event-0000050",
+      "sequence": 50,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:50:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1850,
+      "payload": {
+        "region": "south",
+        "amount": 18.5,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 5
+        },
+        "context": "context-50"
+      }
+    },
+    {
+      "id": "event-0000051",
+      "sequence": 51,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:51:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1887,
+      "payload": {
+        "region": "east",
+        "amount": 18.87,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 5.1
+        },
+        "context": "context-51"
+      }
+    },
+    {
+      "id": "event-0000052",
+      "sequence": 52,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:52:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 1924,
+      "payload": {
+        "region": "west",
+        "amount": 19.24,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 5.2
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000053",
+      "sequence": 53,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:53:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 1961,
+      "payload": {
+        "region": "north",
+        "amount": 19.61,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 5.3
+        },
+        "context": "context-53"
+      }
+    },
+    {
+      "id": "event-0000054",
+      "sequence": 54,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:54:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "warning",
+      "active": true,
+      "durationMs": 1998,
+      "payload": {
+        "region": "south",
+        "amount": 19.98,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 5.4
+        },
+        "context": "context-54"
+      }
+    },
+    {
+      "id": "event-0000055",
+      "sequence": 55,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:55:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2035,
+      "payload": {
+        "region": "east",
+        "amount": 20.35,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 5.5
+        },
+        "context": "context-55"
+      }
+    },
+    {
+      "id": "event-0000056",
+      "sequence": 56,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:56:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2072,
+      "payload": {
+        "region": "west",
+        "amount": 20.72,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 5.6
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000057",
+      "sequence": 57,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:57:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2109,
+      "payload": {
+        "region": "north",
+        "amount": 21.09,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 5.7
+        },
+        "context": "context-57"
+      }
+    },
+    {
+      "id": "event-0000058",
+      "sequence": 58,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:58:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2146,
+      "payload": {
+        "region": "south",
+        "amount": 21.46,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 5.8
+        },
+        "context": "context-58"
+      }
+    },
+    {
+      "id": "event-0000059",
+      "sequence": 59,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T00:59:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2183,
+      "payload": {
+        "region": "east",
+        "amount": 21.83,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 5.9
+        },
+        "context": "context-59"
+      }
+    },
+    {
+      "id": "event-0000060",
+      "sequence": 60,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:00:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2220,
+      "payload": {
+        "region": "west",
+        "amount": 22.2,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 6
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000061",
+      "sequence": 61,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:01:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2257,
+      "payload": {
+        "region": "north",
+        "amount": 22.57,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 6.1
+        },
+        "context": "context-61"
+      }
+    },
+    {
+      "id": "event-0000062",
+      "sequence": 62,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:02:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2294,
+      "payload": {
+        "region": "south",
+        "amount": 22.94,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 6.2
+        },
+        "context": "context-62"
+      }
+    },
+    {
+      "id": "event-0000063",
+      "sequence": 63,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:03:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "warning",
+      "active": false,
+      "durationMs": 2331,
+      "payload": {
+        "region": "east",
+        "amount": 23.31,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 6.3
+        },
+        "context": "context-63"
+      }
+    },
+    {
+      "id": "event-0000064",
+      "sequence": 64,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:04:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2368,
+      "payload": {
+        "region": "west",
+        "amount": 23.68,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 6.4
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000065",
+      "sequence": 65,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:05:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2405,
+      "payload": {
+        "region": "north",
+        "amount": 24.05,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 6.5
+        },
+        "context": "context-65"
+      }
+    },
+    {
+      "id": "event-0000066",
+      "sequence": 66,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:06:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2442,
+      "payload": {
+        "region": "south",
+        "amount": 24.42,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 6.6
+        },
+        "context": "context-66"
+      }
+    },
+    {
+      "id": "event-0000067",
+      "sequence": 67,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:07:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2479,
+      "payload": {
+        "region": "east",
+        "amount": 24.79,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 6.7
+        },
+        "context": "context-67"
+      }
+    },
+    {
+      "id": "event-0000068",
+      "sequence": 68,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:08:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2516,
+      "payload": {
+        "region": "west",
+        "amount": 25.16,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 6.8
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000069",
+      "sequence": 69,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:09:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2553,
+      "payload": {
+        "region": "north",
+        "amount": 25.53,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 6.9
+        },
+        "context": "context-69"
+      }
+    },
+    {
+      "id": "event-0000070",
+      "sequence": 70,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:10:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2590,
+      "payload": {
+        "region": "south",
+        "amount": 25.9,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 7
+        },
+        "context": "context-70"
+      }
+    },
+    {
+      "id": "event-0000071",
+      "sequence": 71,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:11:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2627,
+      "payload": {
+        "region": "east",
+        "amount": 26.27,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 7.1
+        },
+        "context": "context-71"
+      }
+    },
+    {
+      "id": "event-0000072",
+      "sequence": 72,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:12:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "warning",
+      "active": true,
+      "durationMs": 2664,
+      "payload": {
+        "region": "west",
+        "amount": 26.64,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 7.2
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000073",
+      "sequence": 73,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:13:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2701,
+      "payload": {
+        "region": "north",
+        "amount": 27.01,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 7.3
+        },
+        "context": "context-73"
+      }
+    },
+    {
+      "id": "event-0000074",
+      "sequence": 74,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:14:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2738,
+      "payload": {
+        "region": "south",
+        "amount": 27.38,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 7.4
+        },
+        "context": "context-74"
+      }
+    },
+    {
+      "id": "event-0000075",
+      "sequence": 75,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:15:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2775,
+      "payload": {
+        "region": "east",
+        "amount": 27.75,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 7.5
+        },
+        "context": "context-75"
+      }
+    },
+    {
+      "id": "event-0000076",
+      "sequence": 76,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:16:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2812,
+      "payload": {
+        "region": "west",
+        "amount": 28.12,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 7.6
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000077",
+      "sequence": 77,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:17:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2849,
+      "payload": {
+        "region": "north",
+        "amount": 28.49,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 7.7
+        },
+        "context": "context-77"
+      }
+    },
+    {
+      "id": "event-0000078",
+      "sequence": 78,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:18:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2886,
+      "payload": {
+        "region": "south",
+        "amount": 28.86,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 7.8
+        },
+        "context": "context-78"
+      }
+    },
+    {
+      "id": "event-0000079",
+      "sequence": 79,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:19:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 2923,
+      "payload": {
+        "region": "east",
+        "amount": 29.23,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 7.9
+        },
+        "context": "context-79"
+      }
+    },
+    {
+      "id": "event-0000080",
+      "sequence": 80,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:20:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 2960,
+      "payload": {
+        "region": "west",
+        "amount": 29.6,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 8
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000081",
+      "sequence": 81,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:21:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "warning",
+      "active": false,
+      "durationMs": 2997,
+      "payload": {
+        "region": "north",
+        "amount": 29.97,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 8.1
+        },
+        "context": "context-81"
+      }
+    },
+    {
+      "id": "event-0000082",
+      "sequence": 82,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:22:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3034,
+      "payload": {
+        "region": "south",
+        "amount": 30.34,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 8.2
+        },
+        "context": "context-82"
+      }
+    },
+    {
+      "id": "event-0000083",
+      "sequence": 83,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:23:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3071,
+      "payload": {
+        "region": "east",
+        "amount": 30.71,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 8.3
+        },
+        "context": "context-83"
+      }
+    },
+    {
+      "id": "event-0000084",
+      "sequence": 84,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:24:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3108,
+      "payload": {
+        "region": "west",
+        "amount": 31.08,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 8.4
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000085",
+      "sequence": 85,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:25:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3145,
+      "payload": {
+        "region": "north",
+        "amount": 31.45,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 8.5
+        },
+        "context": "context-85"
+      }
+    },
+    {
+      "id": "event-0000086",
+      "sequence": 86,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:26:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3182,
+      "payload": {
+        "region": "south",
+        "amount": 31.82,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 8.6
+        },
+        "context": "context-86"
+      }
+    },
+    {
+      "id": "event-0000087",
+      "sequence": 87,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:27:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3219,
+      "payload": {
+        "region": "east",
+        "amount": 32.19,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 8.7
+        },
+        "context": "context-87"
+      }
+    },
+    {
+      "id": "event-0000088",
+      "sequence": 88,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:28:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3256,
+      "payload": {
+        "region": "west",
+        "amount": 32.56,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 8.8
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000089",
+      "sequence": 89,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:29:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3293,
+      "payload": {
+        "region": "north",
+        "amount": 32.93,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 8.9
+        },
+        "context": "context-89"
+      }
+    },
+    {
+      "id": "event-0000090",
+      "sequence": 90,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:30:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "warning",
+      "active": true,
+      "durationMs": 3330,
+      "payload": {
+        "region": "south",
+        "amount": 33.3,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 9
+        },
+        "context": "context-90"
+      }
+    },
+    {
+      "id": "event-0000091",
+      "sequence": 91,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:31:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3367,
+      "payload": {
+        "region": "east",
+        "amount": 33.67,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 9.1
+        },
+        "context": "context-91"
+      }
+    },
+    {
+      "id": "event-0000092",
+      "sequence": 92,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:32:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3404,
+      "payload": {
+        "region": "west",
+        "amount": 34.04,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 9.2
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000093",
+      "sequence": 93,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:33:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3441,
+      "payload": {
+        "region": "north",
+        "amount": 34.41,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 9.3
+        },
+        "context": "context-93"
+      }
+    },
+    {
+      "id": "event-0000094",
+      "sequence": 94,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:34:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3478,
+      "payload": {
+        "region": "south",
+        "amount": 34.78,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 9.4
+        },
+        "context": "context-94"
+      }
+    },
+    {
+      "id": "event-0000095",
+      "sequence": 95,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:35:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3515,
+      "payload": {
+        "region": "east",
+        "amount": 35.15,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 9.5
+        },
+        "context": "context-95"
+      }
+    },
+    {
+      "id": "event-0000096",
+      "sequence": 96,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:36:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3552,
+      "payload": {
+        "region": "west",
+        "amount": 35.52,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 9.6
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000097",
+      "sequence": 97,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:37:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3589,
+      "payload": {
+        "region": "north",
+        "amount": 35.89,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 9.7
+        },
+        "context": "context-97"
+      }
+    },
+    {
+      "id": "event-0000098",
+      "sequence": 98,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:38:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3626,
+      "payload": {
+        "region": "south",
+        "amount": 36.26,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 9.8
+        },
+        "context": "context-98"
+      }
+    },
+    {
+      "id": "event-0000099",
+      "sequence": 99,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:39:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "warning",
+      "active": false,
+      "durationMs": 3663,
+      "payload": {
+        "region": "east",
+        "amount": 36.63,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 9.9
+        },
+        "context": "context-99"
+      }
+    },
+    {
+      "id": "event-0000100",
+      "sequence": 100,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:40:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3700,
+      "payload": {
+        "region": "west",
+        "amount": 37,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 10
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000101",
+      "sequence": 101,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:41:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3737,
+      "payload": {
+        "region": "north",
+        "amount": 37.37,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 10.1
+        },
+        "context": "context-1"
+      }
+    },
+    {
+      "id": "event-0000102",
+      "sequence": 102,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:42:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3774,
+      "payload": {
+        "region": "south",
+        "amount": 37.74,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 10.2
+        },
+        "context": "context-2"
+      }
+    },
+    {
+      "id": "event-0000103",
+      "sequence": 103,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:43:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3811,
+      "payload": {
+        "region": "east",
+        "amount": 38.11,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 10.3
+        },
+        "context": "context-3"
+      }
+    },
+    {
+      "id": "event-0000104",
+      "sequence": 104,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:44:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3848,
+      "payload": {
+        "region": "west",
+        "amount": 38.48,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 10.4
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000105",
+      "sequence": 105,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:45:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3885,
+      "payload": {
+        "region": "north",
+        "amount": 38.85,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 10.5
+        },
+        "context": "context-5"
+      }
+    },
+    {
+      "id": "event-0000106",
+      "sequence": 106,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:46:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 3922,
+      "payload": {
+        "region": "south",
+        "amount": 39.22,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 10.6
+        },
+        "context": "context-6"
+      }
+    },
+    {
+      "id": "event-0000107",
+      "sequence": 107,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:47:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 3959,
+      "payload": {
+        "region": "east",
+        "amount": 39.59,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 10.7
+        },
+        "context": "context-7"
+      }
+    },
+    {
+      "id": "event-0000108",
+      "sequence": 108,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:48:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "warning",
+      "active": true,
+      "durationMs": 3996,
+      "payload": {
+        "region": "west",
+        "amount": 39.96,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 10.8
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000109",
+      "sequence": 109,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:49:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 4033,
+      "payload": {
+        "region": "north",
+        "amount": 40.33,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 10.9
+        },
+        "context": "context-9"
+      }
+    },
+    {
+      "id": "event-0000110",
+      "sequence": 110,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:50:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 4070,
+      "payload": {
+        "region": "south",
+        "amount": 40.7,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 11
+        },
+        "context": "context-10"
+      }
+    },
+    {
+      "id": "event-0000111",
+      "sequence": 111,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:51:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 4107,
+      "payload": {
+        "region": "east",
+        "amount": 41.07,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 11.1
+        },
+        "context": "context-11"
+      }
+    },
+    {
+      "id": "event-0000112",
+      "sequence": 112,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:52:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 4144,
+      "payload": {
+        "region": "west",
+        "amount": 41.44,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 11.2
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000113",
+      "sequence": 113,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:53:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "ok",
+      "active": false,
+      "durationMs": 4181,
+      "payload": {
+        "region": "north",
+        "amount": 41.81,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 11.3
+        },
+        "context": "context-13"
+      }
+    },
+    {
+      "id": "event-0000114",
+      "sequence": 114,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:54:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 4218,
+      "payload": {
+        "region": "south",
+        "amount": 42.18,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 11.4
+        },
+        "context": "context-14"
+      }
+    },
+    {
+      "id": "event-0000115",
+      "sequence": 115,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:55:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 4255,
+      "payload": {
+        "region": "east",
+        "amount": 42.55,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 1,
+          "score": 11.5
+        },
+        "context": "context-15"
+      }
+    },
+    {
+      "id": "event-0000116",
+      "sequence": 116,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:56:00.000Z",
+      "event": "archived",
+      "service": "analytics",
+      "status": "ok",
+      "active": true,
+      "durationMs": 4292,
+      "payload": {
+        "region": "west",
+        "amount": 42.92,
+        "tags": [
+          "synthetic",
+          "archived"
+        ],
+        "metrics": {
+          "attempts": 2,
+          "score": 11.6
+        },
+        "context": null
+      }
+    },
+    {
+      "id": "event-0000117",
+      "sequence": 117,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:57:00.000Z",
+      "event": "created",
+      "service": "catalog",
+      "status": "warning",
+      "active": false,
+      "durationMs": 4329,
+      "payload": {
+        "region": "north",
+        "amount": 43.29,
+        "tags": [
+          "synthetic",
+          "created"
+        ],
+        "metrics": {
+          "attempts": 3,
+          "score": 11.7
+        },
+        "context": "context-17"
+      }
+    },
+    {
+      "id": "event-0000118",
+      "sequence": 118,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:58:00.000Z",
+      "event": "updated",
+      "service": "orders",
+      "status": "ok",
+      "active": true,
+      "durationMs": 4366,
+      "payload": {
+        "region": "south",
+        "amount": 43.66,
+        "tags": [
+          "synthetic",
+          "updated"
+        ],
+        "metrics": {
+          "attempts": 4,
+          "score": 11.8
+        },
+        "context": "context-18"
+      }
+    },
+    {
+      "id": "event-0000119",
+      "sequence": 119,
+      "format": "jsonc",
+      "sizeTier": "medium",
+      "timestamp": "2025-01-01T01:59:00.000Z",
+      "event": "reviewed",
+      "service": "profiles",
+      "status": "ok",
+      "active": false,
+      "durationMs": 4403,
+      "payload": {
+        "region": "east",
+        "amount": 44.03,
+        "tags": [
+          "synthetic",
+          "reviewed"
+        ],
+        "metrics": {
+          "attempts": 5,
+          "score": 11.9
+        },
+        "context": "context-19"
+      }
+    },
+  ],
+}
