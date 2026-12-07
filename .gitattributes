@@ -1,0 +1,2 @@
+# Keep the declared fixture byte tiers stable across platforms.
+test-fixtures/** text eol=lf

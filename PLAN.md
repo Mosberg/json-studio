@@ -17,10 +17,10 @@ The repository also includes reproducible synthetic fixtures for JSON, JSONC, JS
 
 <!-- AUTO-PROGRESS:START -->
 **Roadmap progress:** [#########-] 86% (12/14 complete; 1 in progress).
-**Updated:** 2026-12-07 17:10 UTC
+**Updated:** 2026-12-07 17:15 UTC
 **Workspace changes since the latest commit:**
-  - `src/jsonl-index.ts`
-  - `tests/jsonl-index.test.js`
+  - `.gitattributes`
+  - `test-fixtures/README.md`
 
 This section refreshes during `npm run watch` and before `npm run compile`.
 <!-- AUTO-PROGRESS:END -->

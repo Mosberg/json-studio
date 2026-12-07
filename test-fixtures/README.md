@@ -8,7 +8,7 @@ Generate or refresh the files with:
 npm run generate:fixtures
 ```
 
-Each format directory contains `small`, `medium`, `big`, and `large` files with minimum sizes of 2 KiB, 64 KiB, 512 KiB, and 2 MiB respectively. The actual size is slightly larger when needed to finish a complete record.
+Each format directory contains `small`, `medium`, `big`, and `large` files with minimum sizes of 2 KiB, 64 KiB, 512 KiB, and 2 MiB respectively. The actual size is slightly larger when needed to finish a complete record. Git preserves these fixtures with LF line endings so their byte tiers stay consistent across platforms.
 
 | Directory | Extension | Structure |
 | --- | --- | --- |
